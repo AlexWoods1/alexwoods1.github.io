@@ -383,3 +383,88 @@ export function generateWingmanSvg() {
   </g>
 </svg>`;
 }
+
+// ==============================================================================
+// 10. [PROJECTS] Path Choice Maze - 600x400
+// ==============================================================================
+export function generatePathChoiceSvg() {
+  const w = 600;
+  const h = 400;
+  const id = "[PROJECTS] Path Choice Maze - 600x400";
+
+  const cells = [];
+  const cell = 16;
+  const gap = 3;
+  const originX = 22;
+  const originY = 48;
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 6; c++) {
+      const x = originX + c * (cell + gap);
+      const y = originY + r * (cell + gap);
+      cells.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="#ffffff" stroke="#141311" stroke-width="0.8"/>`);
+    }
+  }
+
+  function cellFill(col, row, fill, stroke) {
+    const x = originX + col * (cell + gap);
+    const y = originY + row * (cell + gap);
+    return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" fill="${fill}" stroke="${stroke}" stroke-width="1.2"/>`;
+  }
+
+  const routeA = [[0, 5], [1, 5], [2, 5], [2, 4], [2, 3], [3, 3], [4, 3], [5, 3]];
+  const routeB = [[0, 0], [1, 0], [1, 1], [1, 2], [2, 2], [3, 2], [3, 1], [4, 1], [5, 1]];
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" id="${id}">
+  <defs>
+    <style>${COMMON_STYLE}</style>
+    ${makeMinimalGrid('pathchoice')}
+    <marker id="pc-arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 2 L 7 5 L 1 8" fill="none" stroke="#141311" stroke-width="1.5" stroke-linecap="round"/>
+    </marker>
+  </defs>
+
+  <rect width="${w}" height="${h}" fill="#f3f0e8"/>
+  <rect width="${w}" height="${h}" fill="url(#pathchoice-grid)"/>
+
+  ${makeMinimalFrame(w, h, 20)}
+
+  ${makeMinimalHeader(40, 48, '04 · PROJECTS // COMPUTATIONAL BEHAVIOR · COGS 118D', 'Path Choice', 'Two routes flash on a 6×6 board. Participants walk the chosen route from memory.')}
+
+  <g transform="translate(40, 130)">
+    <rect x="0" y="0" width="520" height="225" fill="#f3f0e8" stroke="#141311" stroke-width="1.25"/>
+    <text x="16" y="24" class="font-mono" font-size="9" font-weight="600" fill="#141311" letter-spacing="0.08em">PATH-CHOICE TASK · MEMORY WALK · POLICY COMPLEXITY</text>
+
+    <g>
+      <text x="22" y="42" class="font-mono" font-size="8" font-weight="600" fill="#141311">6×6 BOARD</text>
+      ${cells.join('\n      ')}
+      ${routeA.map(([c, r]) => cellFill(c, r, 'rgba(180, 35, 24, 0.18)', '#b42318')).join('\n      ')}
+      ${routeB.map(([c, r]) => cellFill(c, r, '#ffffff', '#141311')).join('\n      ')}
+      <text x="22" y="176" class="font-mono" font-size="7.5" fill="#b42318">Route A</text>
+      <text x="78" y="176" class="font-mono" font-size="7.5" fill="#141311">Route B</text>
+    </g>
+
+    <path d="M 168 100 H 196" stroke="#141311" stroke-width="1.5" marker-end="url(#pc-arr)"/>
+
+    <g transform="translate(204, 40)">
+      <rect x="0" y="0" width="296" height="34" fill="#ffffff" stroke="#141311" stroke-width="1"/>
+      <text x="12" y="15" class="font-mono" font-size="8" font-weight="600" fill="#141311">01 · FLASH</text>
+      <text x="92" y="15" class="font-sans" font-size="9" fill="rgba(20, 19, 17, 0.75)">Two routes appear on the board</text>
+      <text x="92" y="28" class="font-mono" font-size="7.5" fill="rgba(20, 19, 17, 0.6)">TypeScript task</text>
+
+      <rect x="0" y="42" width="296" height="34" fill="#ffffff" stroke="#141311" stroke-width="1"/>
+      <text x="12" y="57" class="font-mono" font-size="8" font-weight="600" fill="#141311">02 · MEMORY</text>
+      <text x="100" y="57" class="font-sans" font-size="9" fill="rgba(20, 19, 17, 0.75)">Pick a start, walk the route</text>
+      <text x="100" y="70" class="font-mono" font-size="7.5" fill="rgba(20, 19, 17, 0.6)">Exact routes earn points</text>
+
+      <rect x="0" y="84" width="296" height="40" fill="rgba(180, 35, 24, 0.05)" stroke="#b42318" stroke-width="1.5"/>
+      <text x="12" y="100" class="font-mono" font-size="8" font-weight="600" fill="#b42318">03 · COMPLEXITY</text>
+      <text x="128" y="100" class="font-sans" font-size="9" fill="rgba(20, 19, 17, 0.75)">Chosen vs unchosen routes</text>
+      <text x="128" y="114" class="font-mono" font-size="7.5" font-weight="600" fill="#b42318">Lai &amp; Gershman policy complexity</text>
+    </g>
+
+    <rect x="20" y="188" width="480" height="26" fill="#ffffff" stroke="#141311" stroke-width="0.8"/>
+    <text x="32" y="205" class="font-mono" font-size="8" fill="#141311">UCSD COGS 118D  ·  TypeScript task  ·  Python analysis  ·  Vercel + Neon sessions</text>
+  </g>
+</svg>`;
+}

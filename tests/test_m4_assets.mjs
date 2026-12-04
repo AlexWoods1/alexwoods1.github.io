@@ -19,6 +19,7 @@ const expectedAssets = [
   { name: '[PROJECTS] EMG Flappy Bird Neural Interface - 600x400.svg', width: 600, height: 400, terms: ['sEMG', 'BENG 152', 'Comparator'] },
   { name: '[PROJECTS] TritonDefense Autonomous Robot Car - 600x400.svg', width: 600, height: 400, terms: ['C++', 'Python', 'YOLO'] },
   { name: '[PROJECTS] Wingman Presentation Coach - 600x400.svg', width: 600, height: 400, terms: ['Smart-glasses', 'WPM', 'DS3 Hacktoberfest'] },
+  { name: '[PROJECTS] Path Choice Maze - 600x400.svg', width: 600, height: 400, terms: ['COGS 118D', '6×6', 'policy complexity', 'TypeScript'] },
   { name: '[ICONS & BADGES] Component Library - 1200x800.svg', width: 1200, height: 800, terms: ['GitHub', 'LinkedIn', 'Resume', 'Python', 'AIC HACK 2026'] }
 ];
 

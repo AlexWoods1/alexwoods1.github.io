@@ -17,7 +17,8 @@ import {
   generateConceivaSvg,
   generateFlappyBirdSvg,
   generateTritonDefenseSvg,
-  generateWingmanSvg
+  generateWingmanSvg,
+  generatePathChoiceSvg
 } from './generate_secondary_projects.js';
 
 import {
@@ -42,6 +43,7 @@ const assets = [
   { name: '[PROJECTS] EMG Flappy Bird Neural Interface - 600x400.svg', fn: generateFlappyBirdSvg },
   { name: '[PROJECTS] TritonDefense Autonomous Robot Car - 600x400.svg', fn: generateTritonDefenseSvg },
   { name: '[PROJECTS] Wingman Presentation Coach - 600x400.svg', fn: generateWingmanSvg },
+  { name: '[PROJECTS] Path Choice Maze - 600x400.svg', fn: generatePathChoiceSvg },
   { name: '[ICONS & BADGES] Component Library - 1200x800.svg', fn: generateComponentLibrarySvg }
 ];
 
